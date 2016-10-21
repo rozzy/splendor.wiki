@@ -19,3 +19,5 @@
 - https://facebook.github.io/flux/docs/todo-list.html
 - https://auth0.com/blog/getting-started-with-relay/
 - https://medium.com/@clayallsopp/relay-101-building-a-hacker-news-client-bb8b2bdc76e6#.5svrtqrbp
+
+- https://dev-blog.apollodata.com/new-features-in-graphql-batch-defer-stream-live-and-subscribe-7585d0c28b07#.1rptuwgvm
