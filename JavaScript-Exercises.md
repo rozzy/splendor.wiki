@@ -137,3 +137,6 @@ switch (browser) {
     console.log('We are not able to identify your browser');
 }
 ```
+
+
+_... to be continued_
