@@ -89,7 +89,8 @@ game = {
     },
     players: array_of_players,
     active-player: active_player_id,
-    final-round: boolean
+    final-round: boolean,
+    host: host_player_id
 }
 ```
 
