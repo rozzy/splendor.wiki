@@ -2,6 +2,7 @@
 Game can be played with 2-4 players.
 
 Structure:
+```javascript
     player = {
         id: player_unique_id,
         name: string,
@@ -10,6 +11,7 @@ Structure:
         tokens: [{type:token_type, value:number},...],
         nobles: array_of_nobles[]
     }
+```
 
 # Game Content
 ## Chips (aka Tokens)
@@ -22,7 +24,9 @@ There are 40 chips of 6 types (colors) in the game:
 * gold (5)
 
 Structure:
+```javascript
     token = {type: e|s|r|d|o|g}
+```
 
 ## Development Cards
 There are 90 Development Cards in three decks:
@@ -31,6 +35,7 @@ There are 90 Development Cards in three decks:
 * level 3 (20)
 
 Structure:
+```javascript
     card = {
             id: card_unique_id,
             level: 1|2|3,
@@ -38,16 +43,18 @@ Structure:
             bonus: {type:token_type, value:number},
             prestige: number
            }
-
+```
 ## Noble tiles
 There are 10 different noble tiles.
 
 Structure:
+```javascript
     noble = {
              id: noble_unique_id,
-             cost: [{type:token_type, value:number},...],
+             bonus-threshold: [{type:token_type, value:number},...],
              prestige: number
             }
+```
 
 #Game state (board) setup
 When the game is started:
@@ -57,7 +64,7 @@ When the game is started:
  * if [no-of-players] = 2 -> 4 tokens of each stone-color (and 5 gold tokens) are available
  * if [no-of-players] = 3 -> 5 tokens of each stone-color (and 5 gold tokens) are available
  * if [no-of-players] = 4 -> 7 tokens of each stone-color (and 5 gold tokens) are available
-* the first player who joined after the host turn starts
+* the host (1st player) turn starts
 
 #Turns
 ## Active player
@@ -99,6 +106,11 @@ On their turn a player can update the game sate by performing *one* of the follo
 * purchased Card is assigned to player's _cards_ pool and removed from revealed board cards (or _reserved-cards_)
 * if the card is purchased from board, the card is to be replaced by the new one revealed from the same level pool (if there are any left)
 
+## Post-turn operations
+* if any card has been taken from the board, it is replaced by new one from the same pool
+* if any player has enough bonus points (not the tokens!) to attract a noble (i.e. equal or more then its bonus-threshold) the tile is assigned to him (and prestige points increased respectively) and removed from board (noble tiles are not replaced during the game)
+* if any player reaches 15 prestige points, the _final round_ is indicated and game is continued only to let all players play the same number of turns and is to be finished 
+* if the game is not finished, turn of the next player starts
 
 ## Action Restrictions
 * a player can never have more than 10 tokens (including Gold ones) so if his action caused player's token pool to increase (a,b,c) - it must be validated and tokens exceeding the maximum must be returned
