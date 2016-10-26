@@ -7,7 +7,7 @@ player = {
     id: player_unique_id,
     name: string,
     cards: array_of_purchased_cards[],
-    reserved_cards: array_of_reserved_cards[],
+    reserved-cards: array_of_reserved_cards[],
     tokens: [{type:token_type, value:number},...],
     nobles: array_of_nobles[]
 }
@@ -87,9 +87,9 @@ game = {
             g: number
         }
     },
-    players: array_of_players
-    active_player: active_player_id
-    final_round: boolean
+    players: array_of_players,
+    active-player: active_player_id,
+    final-round: boolean
 }
 ```
 
@@ -111,7 +111,7 @@ On their turn a player can update the game sate by performing *one* of the follo
 
 ### Action B - Two Same Tokens
 * selected tokens become assigned to the player's pool and are subtracted from _available tokens_
-* this action allowe only for token colors with 4 or more tokens available
+* this action allowed only for token colors with 4 or more tokens available
 * as a player can never have more than 10 tokens (including Gold ones) so he is limited to select no more than (10 - current-player-token-sum)
 
 ### Action C - Card Reservation
@@ -138,8 +138,3 @@ On their turn a player can update the game sate by performing *one* of the follo
 * if any player has enough bonus points (not the tokens!) to attract a noble (i.e. equal or more then its bonus-threshold) the tile is assigned to him (and prestige points increased respectively) and removed from board (noble tiles are not replaced during the game)
 * if any player reaches 15 prestige points, the _final round_ is indicated and game is continued only to let all players play the same number of turns and is to be finished 
 * if the game is not finished, turn of the next player starts
-
-## Action Restrictions
-* a player can never have more than 10 tokens (including Gold ones) so if his action caused player's token pool to increase (a,b,c) - it must be validated and tokens exceeding the maximum must be returned
-* a player cannot perform action (b) if there are less than 4 tokens of that color available
-* a player cannot perform action (c) if has already three cards reserved
