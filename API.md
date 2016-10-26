@@ -1,11 +1,11 @@
 # Create new game instance:
-## request:
-PUT game.server.api
+## request: PUT game.server.api
 ### header:
+``` 
 Cookie: player-id=player-unique-id; player-name=player-nick-name
+```
 ## response:
-### code: 
-200
+### code: 200
 ### body:
 ```
 {
@@ -17,17 +17,16 @@ Cookie: player-id=player-unique-id; player-name=player-nick-name
 }
 ```
 # Get game status:
-## request:
-GET game.server.api/[game-id]
+## request: GET game.server.api/[game-id]
 
 # Start a game:
-## request:
-GET game.server.api/[game-id]/start
+## request: GET game.server.api/[game-id]/start
 ### header:
+```
 Cookie: player-id=player-unique-id; player-name=player-nick-name
+```
 ## response:
-### code: 
-200
+### code: 200
 ### body:
 ```
 {
@@ -55,13 +54,9 @@ Cookie: player-id=player-unique-id; player-name=player-nick-name
 }
 
 ## alternative responses:
-### code: 
-403
-### body:
-not a host for this game
+### code: 403
+### body: not a host for this game
 
-### code: 
-403
-### body:
-game not in open state
+### code: 403
+### body: game not in open state
 
