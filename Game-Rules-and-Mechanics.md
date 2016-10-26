@@ -10,11 +10,13 @@ There are 40 chips of 6 types (colors) in the game:
 * diamond (7)
 * onyx (7)
 * gold (5)
+
 ## Development Cards
 There are 90 Development Cards in three decks:
-level 1 (40)
-level 2 (30)
-level 3 (20)
+* level 1 (40)
+* level 2 (30)
+* level 3 (20)
+
 ## Noble tiles
 There are 10 different noble tiles.
 
