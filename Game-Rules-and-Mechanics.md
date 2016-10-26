@@ -11,6 +11,7 @@ There are 40 chips of 6 types (colors) in the game:
 * onyx (7)
 * gold (5)
 
+Structure:
     token = {type: e|s|r|d|o|g}
 
 ## Development Cards
@@ -19,6 +20,7 @@ There are 90 Development Cards in three decks:
 * level 2 (30)
 * level 3 (20)
 
+Structure:
     card = {
             id: card_unique_id
             level: 1|2|3
@@ -28,6 +30,7 @@ There are 90 Development Cards in three decks:
 
 ## Noble tiles
 There are 10 different noble tiles.
+
 
 #Game state (board) setup
 When the game is started:
