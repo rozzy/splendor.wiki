@@ -3,14 +3,14 @@ Game can be played with 2-4 players.
 
 Structure:
 ```javascript
-    player = {
-        id: player_unique_id,
-        name: string,
-        cards: array_of_purchased_cards[],
-        reserved_cards: array_of_reserved_cards[],
-        tokens: [{type:token_type, value:number},...],
-        nobles: array_of_nobles[]
-    }
+player = {
+    id: player_unique_id,
+    name: string,
+    cards: array_of_purchased_cards[],
+    reserved_cards: array_of_reserved_cards[],
+    tokens: [{type:token_type, value:number},...],
+    nobles: array_of_nobles[]
+}
 ```
 
 # Game Content
@@ -25,7 +25,7 @@ There are 40 chips of 6 types (colors) in the game:
 
 Structure:
 ```javascript
-    token = {type: e|s|r|d|o|g}
+token = {type: e|s|r|d|o|g}
 ```
 
 ## Development Cards
@@ -36,24 +36,24 @@ There are 90 Development Cards in three decks:
 
 Structure:
 ```javascript
-    card = {
-            id: card_unique_id,
-            level: 1|2|3,
-            cost: [{type:token_type, value:number},...],
-            bonus: {type:token_type, value:number},
-            prestige: number
-           }
+card = {
+    id: card_unique_id,
+    level: 1|2|3,
+    cost: [{type:token_type, value:number},...],
+    bonus: {type:token_type, value:number},
+    prestige: number
+}
 ```
 ## Noble tiles
 There are 10 different noble tiles.
 
 Structure:
 ```javascript
-    noble = {
-             id: noble_unique_id,
-             bonus-threshold: [{type:token_type, value:number},...],
-             prestige: number
-            }
+noble = {
+    id: noble_unique_id,
+    bonus-threshold: [{type:token_type, value:number},...],
+    prestige: number
+}
 ```
 
 #Game state (board) setup
@@ -65,6 +65,33 @@ When the game is started:
  * if [no-of-players] = 3 -> 5 tokens of each stone-color (and 5 gold tokens) are available
  * if [no-of-players] = 4 -> 7 tokens of each stone-color (and 5 gold tokens) are available
 * the host (1st player) turn starts
+
+Structure:
+```javascript
+game = {
+    id: game_unique_id,
+    status: open|started|finished,
+    board: {
+        cards: {
+            level1: array_of_cards[],
+            level2: array_of_cards[],
+            level3: array_of_cards[]
+        },
+        nobles: array_of_nobles[],
+        tokens: {
+            e: number,
+            s: number,
+            r: number,
+            d: number,
+            o: number,
+            g: number
+        }
+    },
+    players: array_of_players
+    active_player: active_player_id
+    final_round: boolean
+}
+```
 
 #Turns
 ## Active player
