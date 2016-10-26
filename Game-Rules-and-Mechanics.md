@@ -1,6 +1,16 @@
 # Players
 Game can be played with 2-4 players.
 
+Structure:
+    player = {
+        id: player_unique_id,
+        name: string,
+        cards: array_of_purchased_cards[],
+        reserved_cards: array_of_reserved_cards[],
+        tokens: [{type:token_type, value:number},...],
+        nobles: array_of_nobles[]
+    }
+
 # Game Content
 ## Chips (aka Tokens)
 There are 40 chips of 6 types (colors) in the game:
@@ -22,15 +32,22 @@ There are 90 Development Cards in three decks:
 
 Structure:
     card = {
-            id: card_unique_id
-            level: 1|2|3
-            cost: [{token_type, value},...]
-            bonus: {token_type, value}
+            id: card_unique_id,
+            level: 1|2|3,
+            cost: [{type:token_type, value:number},...],
+            bonus: {type:token_type, value:number},
+            prestige: number
            }
 
 ## Noble tiles
 There are 10 different noble tiles.
 
+Structure:
+    noble = {
+             id: noble_unique_id,
+             cost: [{type:token_type, value:number},...],
+             prestige: number
+            }
 
 #Game state (board) setup
 When the game is started:
@@ -70,13 +87,17 @@ On their turn a player can update the game sate by performing *one* of the follo
  * there are still Gold tokens available
  * player has less than 10 tokens in his pool
 * a player cannot can never have more than 3 cards reserved at once, so this action is not permitted if player has already 3 cards assigned to _reserved-cards_
+* previously reserved cards cannot be returned (player can only buy them)
 
 ### Action D - Card Purchase 
-[TBD]
-
-
-
-
+* to purchase a Development Card a player must spend the number of tokens as indicated on the Card
+* player can choose to purchase any of revealed Cards or any of previously reserved Cards
+* Card can be paid by any combination of:
+ * tokens owned by player according to their colors
+ * bonuses given by Development Cards owned by the player (but not _reserved_cards_!)
+ * gold tokens owned by player - treated as "jokers" that can replace any stone-color
+* purchased Card is assigned to player's _cards_ pool and removed from revealed board cards (or _reserved-cards_)
+* if the card is purchased from board, the card is to be replaced by the new one revealed from the same level pool (if there are any left)
 
 
 ## Action Restrictions
