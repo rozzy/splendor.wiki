@@ -472,4 +472,116 @@ buffer('cool!');
 buffer(); // 'closures are cool!'
 ```
 
+## 36. Sorting objects by field
+We have the array of an objects:
+```js
+var users = [{
+  name: "John",
+  age: 20
+}, {
+  name: "Phill",
+  age: 25
+}, {
+  name: "Michael",
+  age: 18
+}];
+```
+Usually we sort it like this:
+```js
+// by `name` property
+users.sort(function(a, b) {
+  return a.name > b.name ? 1 : -1;
+}); // John, Michael, Phill
+
+// by `age` property
+users.sort(function(a, b) {
+  return a.age > b.age ? 1 : -1;
+}); // Michael, John, Phill
+```
+We want to transfer the duties of sorting by certain field to the another function.
+```js
+users.sort(byField('name'));
+users.forEach(function(user) {
+  console.log(user.name);
+}); // John, Michael, Phill
+
+users.sort(byField('age'));
+users.forEach(function(user) {
+  console.log(user.name);
+}); // Michael, John, Phill
+```
+Please realize the function `byField(field)`.  
+
+## 37. Army
+Following code creates an array of functions `shooter`. By the idea each shooter should print his serial number on execution.  
+But there is an error. Fix this error and explain why the following code doesn't work properly:
+```js
+function makeArmy() {
+
+  var shooters = [];
+
+  for (var i = 0; i < 10; i++) {
+    var shooter = function() {
+      console.log(i); // console.log it's serial number
+    };
+
+    shooters.push(shooter);
+  }
+
+  return shooters;
+}
+
+var army = makeArmy();
+
+army[0](); // 10
+army[5](); // 10
+// ... all shooters print 10 instead of their serial number
+```
+
+## 38. Nesting protos
+There are some objects:
+```js
+var head = {
+  glasses: 1
+};
+
+var table = {
+  pen: 3
+};
+
+var bed = {
+  sheet: 1,
+  pillow: 2
+};
+
+var pockets = {
+  money: 2000
+};
+```
+
+Make all `__proto__`'s be nested in the following sequence: `pockets -> bed -> table -> head`.  
+So when you are getting `pockets.pen` it's equals to `3`, `bed.glasses` equals to `1`, but `table.money` is `undefined`.
+
+## 39. Alien Prototype
+Let's imagine we have an object `obj`, that was created by some constructor. We don't know exactly what is the kind of constructor, but we want to create another object using this constructor.
+
+Will it work? Why? Provide examples where it will work and where it won't.
+```js
+var obj2 = new obj.constructor();
+```
+
+## 40. Defer Math
+We have the function `f`:
+```js
+function f(a, b) {
+  console.log(a + b);
+}
+```
+Make the following code work properly with the function `f`:
+```js
+// f.defer(ms)(a, b);
+f.defer(1000)(1, 2); // will log 3 in 1000 milliseconds
+f.defer(500)(15, 15); // will log 30 in 500 milliseconds
+```
+
 _... to be continued_
