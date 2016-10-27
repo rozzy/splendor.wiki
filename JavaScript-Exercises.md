@@ -346,7 +346,7 @@ song.map(function(key, value) {
 ```
 
 ## 30. Prototype
-Add to the constructor of Artile:
+Add to the constructor of Article:
 - ability to count created articles;
 - ability to get last created article date;
 - method `getStats` to print number of created objects and date of the last created object.  
