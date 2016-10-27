@@ -24,6 +24,8 @@ There are 40 chips of 6 types (colors) in the game:
 * onyx (7)
 * gold (5)
 
+Tokens representing gems are the currency in the game and players use them to pay for Development Cards. Gold tokens are a little bit different, they have special meaning - like jokers - can represent any gem type.
+
 Structure:
 ```javascript
 token = {type: e|s|r|d|o|g}
@@ -34,6 +36,7 @@ There are 90 Development Cards in three decks:
 * level 1 (40)
 * level 2 (30)
 * level 3 (20)
+
 All cards have their cost (amount of tokens required to purchase the card) and all give constant bonus on one token of specified type. Some cards (more expensive ones) give also prestige points.
 Basically, the easiest to get (cheapest) are the cards from level 1 deck. The hardest to get (but also the most valuable ones) are in the level 3 deck.
 
