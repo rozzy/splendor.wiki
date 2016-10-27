@@ -250,7 +250,7 @@ Write a function to calculate yesterday day of a given date.
 ```js
 yesterday(); // Oct 26, 2016
 yesterday('Dec 12, 2015'); // Dec 11, 2015
-yesterday('Dec 12 2015'); // Dec 11, 2015
+yesterday('02 21 2013'); // Feb 01, 2013
 ```
 
 _... to be continued_
