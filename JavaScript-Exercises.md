@@ -368,4 +368,108 @@ new Article();
 Article.getStats(); // total: 3, last: 1477572890118
 ```
 
+## 31. What's wrong with `this`?
+Why execution of `(1)` and `(2)` in the following code work different than `(3)` and `(4)`?  
+Explain the logic of `this` for these examples:
+```js
+var obj, method;
+
+obj = {
+  run: function() {
+    console.log(this);
+  }
+};
+
+obj.run(); // (1) object
+(obj.run)(); // (2) object
+(method = obj.run)(); // (3) undefined
+(obj.run || obj.stop)(); // (4) undefined
+```
+
+## 32. Chains
+There is a `Ladder` object:
+```js
+var ladder = {
+  step: 0,
+  up: function() {
+    this.step++;
+  },
+  down: function() {
+    this.step--;
+  },
+  showStep: function() {
+    console.log(this.step);
+  }
+};
+```
+Currently, if you want to call several methods in a row, you will do something like this:
+```js
+ladder.up();
+ladder.up();
+ladder.down();
+ladder.showStep(); // 1
+```
+Modify the code of the object to call methods in chain:
+```js
+ladder
+  .up()
+  .up()
+  .up()
+  .down()
+  .showStep(); // 2
+```
+
+## 33. Sum
+Write a function `sum` that works like: `sum(a)(b)` = `a + b`
+```js
+sum(1)(2); // 3
+sum(300)(-100); // 200
+```
+
+## 34. Question methods
+Fix error in the code below. And explain why there is an error.
+```js
+var user = {
+  login: 'Nick',
+  password: '12345',
+
+  success: function() {
+    console.log(this.login, 'you were successfully logged in');
+  },
+
+  fail: function() {
+    console.log(this.login, 'there is a problem with logging you in');
+  },
+
+  checkPassword: function() {
+    ask("Enter your password", this.password, this.success, this.fail);
+  }
+};
+
+
+function ask(question, answer, ok, fail) {
+  var result = prompt(question, '');
+
+  if (result.toLowerCase() === answer.toLowerCase()) {
+    ok();
+  } else {
+    fail();
+  }
+}
+
+user.checkPassword();
+```
+
+## 35. [String Buffer](https://docs.oracle.com/javase/7/docs/api/java/lang/StringBuffer.html)
+Write a String Buffer realization for JavaScript.
+```js
+var buffer = makeBuffer();
+
+buffer('closures ');
+buffer('are ');
+buffer('cool!');
+
+buffer(); // 'closures are cool!'
+```
+
 _... to be continued_
