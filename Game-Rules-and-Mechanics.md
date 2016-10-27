@@ -35,6 +35,20 @@ There are 90 Development Cards in three decks:
 * level 2 (30)
 * level 3 (20)
 
+Sample cards:
+
+![](http://www.spacecowboys.fr/img/games/splendor/cards/card8.jpg)
+
+This cards costs seven emerald (green) tokens; gives a ruby (red) bonus and brings 4 prestige points.
+
+![](http://www.spacecowboys.fr/img/games/splendor/cards/card6.jpg)
+
+This cards costs two diamonds (white), two ruby (red) and three onyx (chocolate) tokens; gives a ruby (red) bonus and 1 prestige point.
+
+![](http://www.spacecowboys.fr/img/games/splendor/cards/card4.jpg)
+
+And this cards costs one emerald (green), three ruby (red) and one onyx (chocolate) tokens; gives an onyx (chocolate) bonus but no prestige points.
+
 Structure:
 ```javascript
 card = {
