@@ -206,7 +206,7 @@ Create a function `flatten` to return array contains only unique values.
 ```js
 var strings = ['apple', 'carrot', 'pie', 'orange', 'apple', 'juice', 'pie'];
 
-console.log(flatten(strings)); // apple, carrot, pie, orange, juice
+flatten(strings); // apple, carrot, pie, orange, juice
 ```
 
 ## 17. Most frequent entity
@@ -214,13 +214,14 @@ Write a function `getMostFrequentItem(array)` to find the most frequent item of 
 ```js
 var items = [3, 'a', 'a', 'a', 2, 3, 'a', 3, 'a', 2, 4, 9, 3];
 
-console.log(getMostFrequentItem(items)); // output: 'a' (5 times)
+getMostFrequentItem(items); // output: 'a' (5 times)
 ```
 
 ## 18. Reverse a number
 Write a function that reverse a number.
 ```js
 reverseNumber(12345); // 54321
+reverseNumber(); // null
 ```
 
 ## 19. Palindrome
@@ -234,6 +235,22 @@ Write a function that find the first not repeated character in a given string.
 ```js
 getFirstNotRepeatedCharacter('abcdefggfedcba'); // null
 getFirstNotRepeatedCharacter('djodelkoejod'); // l
+```
+
+## 21. Is it a weekend?
+Write a function to test whether a date is a weekend.
+```js
+isWeekend('Oct 29, 2016'); // true
+isWeekend('07 07 2016'); // false
+isWeekend('11-13-2016'); // true
+```
+
+## 22. What was yesterday?
+Write a function to calculate yesterday day of a given date.
+```js
+yesterday(); // Oct 26, 2016
+yesterday('Dec 12, 2015'); // Dec 11, 2015
+yesterday('Dec 12 2015'); // Dec 11, 2015
 ```
 
 _... to be continued_
