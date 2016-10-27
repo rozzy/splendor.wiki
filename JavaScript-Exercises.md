@@ -179,6 +179,8 @@ var salaries = {
   "Peter": 12300,
   "John": 14500
 };
+
+countSalariesSum(salaries); // 36800
 ```
 
 ## 14. [Maximum subarray problem](https://en.wikipedia.org/wiki/Maximum_subarray_problem)
@@ -186,19 +188,19 @@ There is an array of numbers: `var arr = [1, -2, 3, 4, -9, 6]`.
 The task is to find contiguous subarray within a one-dimensional array of numbers which has the largest sum.
 You need to return only the sum.
 ```js
-getMaxSubSum([-1, 2, 3, -9]) // 2 + 3 = 5
-getMaxSubSum([2, -1, 2, 3, -9]) // 6
-getMaxSubSum([-1, 2, 3, -9, 11]) // 11
-getMaxSubSum([-2, -1, 1, 2]) // 3
-getMaxSubSum([100, -9, 2, -3, 5]) // 100
-getMaxSubSum([1, 2, 3]) // 6
+getMaxSubSum([-1, 2, 3, -9]); // 2 + 3 = 5
+getMaxSubSum([2, -1, 2, 3, -9]); // 6
+getMaxSubSum([-1, 2, 3, -9, 11]); // 11
+getMaxSubSum([-2, -1, 1, 2]); // 3
+getMaxSubSum([100, -9, 2, -3, 5]); // 100
+getMaxSubSum([1, 2, 3]); // 6
 ```
 
 ## 15. Camelize.it
 Create a function `toCamelCase` to transform strings like `border-top-left` into `borderTopLeft`.
 ```js
-toCamelCase('to-camel-case') // toCamelCase
-toCamelCase('border-top-left-radius') // borderTopLeftRadius
+toCamelCase('to-camel-case'); // toCamelCase
+toCamelCase('border-top-left-radius'); // borderTopLeftRadius
 ```
 
 ## 16. Flatten array
@@ -253,4 +255,30 @@ yesterday('Dec 12, 2015'); // Dec 11, 2015
 yesterday('02 21 2013'); // Feb 01, 2013
 ```
 
+## 23. Random number
+Write a function to generate a random number for a given range.
+```js
+rand(1, 100); // 52
+```
+
+## 24. [Fibonacci Number](http://mathworld.wolfram.com/FibonacciNumber.html)
+In mathematics, the Fibonacci numbers are the numbers in the following integer sequence, called the Fibonacci sequence, and characterized by the fact that every number after the first two is the sum of the two preceding ones:  
+  
+![Fn = Fn-1 + Fn-2](https://wikimedia.org/api/rest_v1/media/math/render/svg/0fff1a1716fcc169546079870357f92757ade5fa)  
+  
+Write Fibonacci realization in JavaScript that returns an array of numbers:  
+```js
+// fibonacci(n)  where `n` is the length of an array
+fibonacci(20); // [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]
+```
+
+## 25. Spam
+Write a function `checkSpam(str)` that return `true` if the given string contains words `xxx` or `mackeeper`.  
+Function must be case insensitive and **not** use regular expressions.
+```js
+checkSpam('Download new MacKeeper'); // true
+checkSpam('New message on Slack'); // false
+```
+
+  
 _... to be continued_
