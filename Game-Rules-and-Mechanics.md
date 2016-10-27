@@ -9,7 +9,8 @@ player = {
     cards: array_of_purchased_cards[],
     reserved-cards: array_of_reserved_cards[],
     tokens: [{type:token_type, value:number},...],
-    nobles: array_of_nobles[]
+    nobles: array_of_nobles[],
+    prestige: number
 }
 ```
 
