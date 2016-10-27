@@ -1,7 +1,7 @@
 # Foreword
-Tasks and exercises to check your knowledge of JavaScript.  
-I guess it would be better to solve the tasks in a separate repository.
-If an exercise contains a questions, explain your decision.
+Tasks and exercises to check your knowledge of JavaScript. If an exercise contains a questions, explain your decision.
+
+I guess it would be better to solve the tasks in a separate repository. You can write your answers in `README` or create `.js` files with your solutions.
 
 
 # Basics
@@ -280,5 +280,92 @@ checkSpam('Download new MacKeeper'); // true
 checkSpam('New message on Slack'); // false
 ```
 
+## 26. Arguments
+There is a function `num` that summarize all the items of an array:
+```js
+function sum(arr) {
+  return arr.reduce(function(a, b) {
+    return a + b;
+  });
+}
+
+sum([1, 2, 3]); // 6
+```  
+
+Write a function `sumArgs()` that summarize all given arguments.  
+*You shouldn't use the `sum` function.*
+```js
+function sumArgs() {
+  // ...
+}
+
+sumArgs(1, 2, 3, 10, 100); // 116
+sumArgs(); // 0
+```
+
+## 27. Timers
+Write a simple timer for console. Timer should be able to start and stop himself. When timer starts, it will log time into console.
+```js
+var timer = new Timer();
+
+timer.start();
+// console.log: 1
+// console.log: 2
+// console.log: 3
+// console.log: ...
+timer.stop();
+```
+
+## 28. Removing properties of the object
+Write a function to delete given property from the following object:
+```js
+var song = {
+  title: 'Ghentleman Render 2',
+  artist: 'Bjarki',
+  year: 2016,
+  isLiked: true
+};
+
+song.removeProperty('isLiked');
+```
+
+## 29. Map Object
+Write an analog of `Array.prototype.map` for `Object`:
+```js
+var song = {
+  title: 'Ghentleman Render 2',
+  artist: 'Bjarki',
+  year: 2016
+};
+
+song.map(function(key, value) {
+  // 'title', 'Ghentleman Render 2'
+  // 'artist', 'Bjarki'
+  // 'year', 2016
+});
+```
+
+## 30. Prototype
+Add to the constructor of Artile:
+- ability to count created articles;
+- ability to get last created article date;
+- method `getStats` to print number of created objects and date of the last created object.  
   
+You can use static properties for this purpose.  
+```js
+function Article() {
+  this.created = +new Date();
+  // ...
+}
+
+new Article();
+new Article();
+
+Article.getStats(); // total: 2, last: 1477572867451
+
+new Article();
+
+Article.getStats(); // total: 3, last: 1477572890118
+```
+
 _... to be continued_
