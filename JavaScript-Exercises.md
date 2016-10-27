@@ -138,5 +138,66 @@ switch (browser) {
 }
 ```
 
+## 11. NFE
+What is the result of the following code:
+```js
+function a() { return 1; }
 
+console.log(b);
+```
+
+And what of the following? What's the difference and why?
+```js
+(function g() { return 1; });
+
+console.log(g);
+```
+
+## 12. Check if the object is empty
+Create function `isEmpty(obj)` to return `true` if the given object doesn't have any properties, and return `false` if it have any props.
+```js
+function isEmpty(obj) {
+ // ...
+}
+
+var schedule = {};
+
+console.log(isEmpty(schedule)); // true
+
+schedule["12:30"] = "lunch";
+
+console.log(isEmpty(schedule)); // false
+```
+
+## 13. Salaries
+There is an object with salaries. Write a code to print the sum of all salaries.
+If the given object is empty - return 0.
+
+```js
+var salaries = {
+  "Andrew": 10000,
+  "Peter": 12300,
+  "John": 14500
+};
+```
+
+## 14. [Maximum subarray problem](https://en.wikipedia.org/wiki/Maximum_subarray_problem)
+There is an array of numbers: `var arr = [1, -2, 3, 4, -9, 6]`.  
+The task is to find contiguous subarray within a one-dimensional array of numbers which has the largest sum.
+You need to return only the sum.
+```js
+getMaxSubSum([-1, 2, 3, -9]) // 2 + 3 = 5
+getMaxSubSum([2, -1, 2, 3, -9]) // 6
+getMaxSubSum([-1, 2, 3, -9, 11]) // 11
+getMaxSubSum([-2, -1, 1, 2]) // 3
+getMaxSubSum([100, -9, 2, -3, 5]) // 100
+getMaxSubSum([1, 2, 3]) // 6
+```
+
+## 15. Camelize.it
+Create a function `toCamelCase` to transform strings like `border-top-left` into `borderTopLeft`.
+```js
+toCamelCase('to-camel-case') // toCamelCase
+toCamelCase('border-top-left-radius') // borderTopLeftRadius
+```
 _... to be continued_
