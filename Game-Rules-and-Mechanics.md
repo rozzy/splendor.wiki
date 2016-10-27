@@ -114,7 +114,8 @@ game = {
     players: array_of_players,
     active-player: active_player_id,
     final-round: boolean,
-    host: host_player_id
+    host: host_player_id,
+    winner: null|winner_player_id (when game status = `finished`)
 }
 ```
 
@@ -159,7 +160,11 @@ On their turn a player can update the game sate by performing *one* of the follo
 * if the card is purchased from board, the card is to be replaced by the new one revealed from the same level pool (if there are any left)
 
 ## Post-turn operations
-* if any card has been taken from the board, it is replaced by new one from the same pool
-* if any player has enough bonus points (not the tokens!) to attract a noble (i.e. equal or more then its bonus-threshold) the tile is assigned to him (and prestige points increased respectively) and removed from board (noble tiles are not replaced during the game)
-* if any player reaches 15 prestige points, the _final round_ is indicated and game is continued only to let all players play the same number of turns and is to be finished 
+* if any card has been taken from the board, it is replaced by new one from the same pool (if there are any left).
+* if any player has enough bonus points (not the tokens!) to attract a noble (i.e. equal or more then its bonus-threshold) the tile is assigned to him (and prestige points increased respectively). Tile is removed from board (noble tiles are not replaced during the game)
+* if any player reaches 15 prestige points, the _final round_ is indicated and game is continued only to let all players play the same number of turns and is to be finished
+* if _final round_ is indicated and all players played the same amount of turns, game status is changed to finished and the winner is calculated and assigned to the game state. 
 * if the game is not finished, turn of the next player starts
+
+# End of the Game - Calculating the Winner
+When the game status is `finished' (i.e. at least one player has 15 or more prestige points and all players played the same amount of turns, the player who has the highest number of prestige points (from purchased Development Cards and given Noble Tiles) is declared the winner. In case of a tie, the player who has purchased the fewest Development Cards wins.
