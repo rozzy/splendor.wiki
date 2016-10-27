@@ -203,12 +203,12 @@ toCamelCase('to-camel-case'); // toCamelCase
 toCamelCase('border-top-left-radius'); // borderTopLeftRadius
 ```
 
-## 16. Flatten array
-Create a function `flatten` to return array contains only unique values.
+## 16. Unique array
+Create a function `unique` to return array contains only unique values.
 ```js
 var strings = ['apple', 'carrot', 'pie', 'orange', 'apple', 'juice', 'pie'];
 
-flatten(strings); // apple, carrot, pie, orange, juice
+unique(strings); // apple, carrot, pie, orange, juice
 ```
 
 ## 17. Most frequent entity
