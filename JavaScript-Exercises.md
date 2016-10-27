@@ -200,4 +200,40 @@ Create a function `toCamelCase` to transform strings like `border-top-left` into
 toCamelCase('to-camel-case') // toCamelCase
 toCamelCase('border-top-left-radius') // borderTopLeftRadius
 ```
+
+## 16. Flatten array
+Create a function `flatten` to return array contains only unique values.
+```js
+var strings = ['apple', 'carrot', 'pie', 'orange', 'apple', 'juice', 'pie'];
+
+console.log(flatten(strings)); // apple, carrot, pie, orange, juice
+```
+
+## 17. Most frequent entity
+Write a function `getMostFrequentItem(array)` to find the most frequent item of an array.
+```js
+var items = [3, 'a', 'a', 'a', 2, 3, 'a', 3, 'a', 2, 4, 9, 3];
+
+console.log(getMostFrequentItem(items)); // output: 'a' (5 times)
+```
+
+## 18. Reverse a number
+Write a function that reverse a number.
+```js
+reverseNumber(12345); // 54321
+```
+
+## 19. Palindrome
+Write a function that checks whether a passed string is palindrome or not.
+```js
+isPalindrome('never odd or even'); // true
+```
+
+## 20. First repeated character
+Write a function that find the first not repeated character in a given string.
+```js
+getFirstNotRepeatedCharacter('abcdefggfedcba'); // null
+getFirstNotRepeatedCharacter('djodelkoejod'); // l
+```
+
 _... to be continued_
