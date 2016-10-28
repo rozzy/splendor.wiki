@@ -232,7 +232,7 @@ Write a function that checks whether a passed string is palindrome or not.
 isPalindrome('never odd or even'); // true
 ```
 
-## 20. First repeated character
+## 20. First not repeated character
 Write a function that find the first not repeated character in a given string.
 ```js
 getFirstNotRepeatedCharacter('abcdefggfedcba'); // null
