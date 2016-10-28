@@ -143,7 +143,7 @@ What is the result of the following code:
 ```js
 function a() { return 1; }
 
-console.log(b);
+console.log(a);
 ```
 
 And what of the following? What's the difference and why?
