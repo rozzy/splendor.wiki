@@ -339,9 +339,7 @@ var song = {
 };
 
 song.map(function(key, value) {
-  // 'title', 'Ghentleman Render 2'
-  // 'artist', 'Bjarki'
-  // 'year', 2016
+  console.log(key, value) // 'title' 'Ghentleman Render 2'
 });
 ```
 
