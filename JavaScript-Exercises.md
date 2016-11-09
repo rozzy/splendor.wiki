@@ -329,7 +329,7 @@ var song = {
 song.removeProperty('isLiked');
 ```
 
-## 29. Map Object
+## 29. Object.prototype.map
 Write an analog of `Array.prototype.map` for `Object`:
 ```js
 var song = {
@@ -338,9 +338,24 @@ var song = {
   year: 2016
 };
 
-song.map(function(key, value) {
-  console.log(key, value) // 'title' 'Ghentleman Render 2'
+song.map(function(key, value, index) {
+  console.log(key, value, index) // 'title' 'Ghentleman Render 2' 0
 });
+```
+
+```js
+var oldInstance = {
+  i0: 1,
+  i1: 3,
+  i2: 5,
+  i5: 10
+};
+
+var newInstance = oldInstance.map(function(key, value, index) {
+  return value * 2;
+});
+
+console.log(newInstance); // { i0: 2, i1: 6, i2: 10, i5: 20}
 ```
 
 ## 30. Prototype
