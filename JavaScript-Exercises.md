@@ -11,8 +11,8 @@ Create a simple html-page with an alert with text "Hello World".
     
 ## 2. Working with variables
 1. Initialize two variables: `admin` and `name`    
-2. Assign string `root` to the variable `admin`  
-3. Copy the value from `admin` to the variable `name`  
+2. Assign string `"root"` to the variable `admin`  
+3. Copy the value from the variable `admin` to the variable `name`  
 4. Print to the console both values
 
 ## 3. Questions about the type conversion
